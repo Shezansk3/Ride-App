@@ -1,0 +1,42 @@
+{
+  "name": "rideflow-react",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:rider": "vite build --config vite.rider.config.js",
+    "build:driver": "vite build --config vite.driver.config.js",
+    "preview": "vite preview",
+    "cap:sync": "npm run build && npx cap sync",
+    "android:copy": "npm run build && npx cap copy android",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:doctor": "powershell -ExecutionPolicy Bypass -File ./scripts/android-doctor.ps1",
+    "android:studio": "powershell -ExecutionPolicy Bypass -File ./scripts/android-open.ps1",
+    "variant:suite": "node ./scripts/set-capacitor-variant.mjs suite",
+    "variant:rider": "node ./scripts/set-capacitor-variant.mjs rider",
+    "variant:driver": "node ./scripts/set-capacitor-variant.mjs driver",
+    "rider:android:add": "npm run variant:rider && npm run build:rider && npx cap add android",
+    "rider:android:sync": "npm run variant:rider && npm run build:rider && npx cap sync android",
+    "rider:android:open": "npm run variant:rider && npx cap open android",
+    "driver:android:add": "npm run variant:driver && npm run build:driver && npx cap add android",
+    "driver:android:sync": "npm run variant:driver && npm run build:driver && npx cap sync android",
+    "driver:android:open": "npm run variant:driver && npx cap open android"
+  },
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.3.0",
+    "@capacitor/cli": "^8.3.0",
+    "@capacitor/core": "^8.3.0",
+    "@vitejs/plugin-react": "^5.0.2",
+    "vite": "^7.1.4"
+  }
+}

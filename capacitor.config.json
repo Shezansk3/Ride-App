@@ -1,0 +1,8 @@
+{
+  "appId": "com.rideflow.driver",
+  "appName": "RideFlow Driver",
+  "webDir": "dist-driver",
+  "android": {
+    "path": "android-driver"
+  }
+}
